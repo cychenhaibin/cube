@@ -1,0 +1,139 @@
+@import '../styles/common.less';
+
+.cube-float-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: @cube-default-bg;
+  color: @cube-info-color;
+  // border: 1px solid #d9d9d9;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+  cursor: pointer;
+  font-size: 26px;
+  position: relative;
+  transition: 
+    box-shadow 0.2s cubic-bezier(0.4,0,0.2,1),
+    transform 0.2s cubic-bezier(0.4,0,0.2,1),
+    background 0.2s;
+  will-change: box-shadow, transform, background;
+  user-select: none;
+}
+
+.cube-float-btn:hover,
+.cube-float-btn:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  background: @cube-default-bg;
+  z-index: 1100;
+}
+
+.cube-float-btn-primary {
+  background: @cube-info-color;
+  color: @cube-default-bg;
+  border: 1px solid @cube-info-color;
+}
+
+.cube-float-btn-primary:hover,
+.cube-float-btn-primary:focus-visible {
+  // 比1890ff浅一点
+  background: @cube-info-hover-color;
+  color: @cube-default-bg;
+  border: 1px solid @cube-info-hover-color;
+}
+
+.cube-float-btn-square {
+  border-radius: 8px;
+  width: auto;
+  height: auto;
+  min-width: 42px;
+  min-height: 42px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cube-float-btn-disabled {
+  background: @cube-disabled-color;
+  color: @cube-disabled-color;
+  border: 1px solid @cube-disabled-color;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+.cube-float-btn-loading {
+  pointer-events: none;
+}
+
+.cube-float-btn-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cube-float-btn-desc {
+  font-size: 12px;
+  color: @cube-default-color;
+  text-align: center;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+.cube-float-btn-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  background: @cube-error-color;
+  color: @cube-default-bg;
+  border-radius: 9px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  z-index: 1;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cube-float-btn-tooltip {
+  position: absolute;
+  right: 110%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.85);
+  color: @cube-default-bg;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.95;
+}
+
+.cube-float-btn-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.cube-float-btn-group-square {
+  .cube-float-btn {
+    border-radius: 8px;
+  }
+}
+
+.cube-float-btn-group-open {
+  // 可加动画
+}
